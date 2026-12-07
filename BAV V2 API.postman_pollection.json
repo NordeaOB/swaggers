@@ -1,0 +1,214 @@
+{
+	"info": {
+		"_postman_id": "6d1f68b1-0c94-4b3b-9592-96e8df4700da",
+		"name": "BAV API SANDBOX v5 - PROD",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Create Prevalidation",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "X-IBM-Client-Id",
+						"value": "",
+						"type": "text"
+					},
+					{
+						"key": "X-IBM-Client-Secret",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"creditor_account_number\": \"DK5000400440116243\",\r\n    \"creditor_name\": \"Test Creditor Name\",\r\n    \"business_id\": \"2858394-9\",\r\n    \"value_added_tax_number\": \"FI2112345600000666\",\r\n    \"creditor_address\": {\r\n        \"address_line\": [\r\n            \"Street 112 \"\r\n        ],\r\n        \"city\": \"Helsinki\",\r\n        \"postal_code\": \"01000\",\r\n        \"country_code\": \"FI\"\r\n    },\r\n    \"debtor_country\": \"FI\",\r\n    \"creditor_bank_bic\": \"NDEADKKK\",\r\n    \"expiry\": 3,\r\n    \"debtor_account_number\": \"FI4520191800000468\",\r\n    \"payment_currency\": \"EUR\"\r\n}"
+				},
+				"url": {
+					"raw": "https://api.nordeaopenbanking.com/payment-creditors/v5/prevalidations",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nordeaopenbanking",
+						"com"
+					],
+					"path": [
+						"payment-creditors",
+						"v5",
+						"prevalidations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Prevalidation By Id",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "X-IBM-Client-Id",
+						"value": "",
+						"type": "text"
+					},
+					{
+						"key": "X-IBM-Client-Secret",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.nordeaopenbanking.com/payment-creditors/v5/prevalidations/15c819a2-5b08-4b2a-91df-0595d2f484d1",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nordeaopenbanking",
+						"com"
+					],
+					"path": [
+						"payment-creditors",
+						"v5",
+						"prevalidations",
+						"15c819a2-5b08-4b2a-91df-0595d2f484d1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Prevalidations By Status",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "X-IBM-Client-Id",
+						"type": "text",
+						"value": ""
+					},
+					{
+						"key": "X-IBM-Client-Secret",
+						"type": "text",
+						"value": ""
+					}
+				],
+				"url": {
+					"raw": "https://api.nordeaopenbanking.com/payment-creditors/v5/prevalidations?status=closed",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nordeaopenbanking",
+						"com"
+					],
+					"path": [
+						"payment-creditors",
+						"v5",
+						"prevalidations"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "closed"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Prevalidations All",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					},
+					{
+						"key": "X-IBM-Client-Id",
+						"value": "",
+						"type": "text"
+					},
+					{
+						"key": "X-IBM-Client-Secret",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://api.nordeaopenbanking.com/payment-creditors/v5/prevalidations",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nordeaopenbanking",
+						"com"
+					],
+					"path": [
+						"payment-creditors",
+						"v5",
+						"prevalidations"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Prevalidations",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "X-IBM-Client-Id",
+						"value": "",
+						"type": "text"
+					},
+					{
+						"key": "X-IBM-Client-Secret",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"id\":\"085e3792-16ee-4ae0-a18c-f97e10ad7210\",\"case_status\":\"CLOSED_RESOLVED\",\"prevalidation_result\":\"BENEFICIARY_VALIDATION_MATCH\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.nordeaopenbanking.com/payment-creditors/v5/prevalidations",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nordeaopenbanking",
+						"com"
+					],
+					"path": [
+						"payment-creditors",
+						"v5",
+						"prevalidations"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
